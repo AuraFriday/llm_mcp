@@ -1,10 +1,10 @@
-# Local LLM — Offline AI with Tool-Calling
+# LLM — Unified AI Chat Completions with Streaming
 
-MCP server that runs local LLMs (with full access to MCP tools included). Callable by Python to chain MCP tools with local intelligence.
+MCP tool providing unified LLM access: local models, OpenRouter, and direct API connections — all with native tool-calling and streaming support.
 
-> **Run AI models locally. No cloud. No API keys. Full tool-calling support.** Your AI can call other AIs, completely offline.
+> **One tool. Every LLM. Local or cloud. Tool-calling built in.** Run local models offline with full privacy, or connect to OpenRouter/OpenAI/Anthropic for frontier capabilities — same interface, same streaming, same tool-calling support.
 
-[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
+[![License](https://img.shields.io/badge/license-Proprietary-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey.svg)](https://github.com/AuraFriday/mcp-link-server)
 
@@ -12,22 +12,30 @@ MCP server that runs local LLMs (with full access to MCP tools included). Callab
 
 ## Benefits
 
-### 1. 🔒 Complete Privacy
-**Not cloud-dependent — fully local.** Models run on your hardware. Data never leaves your machine. Perfect for sensitive work, proprietary code, or air-gapped environments.
+### 1. One Interface, Every Provider
+**Not locked to one backend.** Local models (transformers, Ollama, llama.cpp), OpenRouter (100+ cloud models), and direct API connections (OpenAI, Anthropic, Google) all through the same operations. Switch providers by changing one parameter.
 
-### 2. 🤖 Autonomous Tool-Calling
-**Not just text generation — AI agents.** Local models can call MCP tools automatically. Query databases, control browsers, show UI popups — all without cloud APIs.
+### 2. Streaming First
+**Not request-response — real-time tokens.** Native SSE streaming delivers tokens as they generate, to Android apps, Chrome extensions, and desktop UIs. The tool returns a `stream_id` immediately; the server pushes deltas over SSE until completion.
 
-### 3. ⚡ Zero Cost After Setup
-**Not pay-per-token — unlimited usage.** Download models once, use forever. No API bills, no rate limits, no usage tracking.
+### 3. Autonomous Tool-Calling
+**Not just text generation — AI agents.** Models (local via Ollama, or cloud) can call MCP tools automatically during generation. Query databases, control browsers, show UI popups — all within a single completion request.
+
+### 4. Multimodal Support
+**Not text-only — images too.** Vision-language models (VL) accept images alongside text. Send a screenshot and ask what's on screen. Works with both local VL models and cloud multimodal APIs.
+
+### 5. Complete Privacy When You Need It
+**Not cloud-dependent.** Local models run on your hardware. Data never leaves your machine. Perfect for sensitive work, proprietary code, or air-gapped environments. Use cloud when you need frontier capabilities; use local when you need privacy.
 
 ---
 
-## Why This Tool Changes Local AI
+## Why This Tool Changes LLM Access
 
 **Cloud APIs are powerful but limited.** OpenAI, Anthropic, Google — great models, but you pay per token, data leaves your network, and you're dependent on their availability.
 
-**Existing local LLM tools are basic.** Ollama, LM Studio, llama.cpp — good for chat, but no tool-calling, no MCP integration, no autonomous agents.
+**Existing local LLM tools are basic.** Ollama, LM Studio, llama.cpp — good for chat, but limited tool-calling, no unified MCP integration, no streaming to multiple clients.
+
+**This tool bridges both worlds.** One unified interface for every LLM backend, with streaming, tool-calling, and multimodal support regardless of whether the model runs locally or in the cloud. Named endpoints in settings let you define backends once and reference them by name.
 
 **Tool-calling is cloud-only.** OpenAI's function calling, Anthropic's tool use — powerful features locked to cloud APIs. Local models can't compete.
 
